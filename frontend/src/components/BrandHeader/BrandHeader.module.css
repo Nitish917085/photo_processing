@@ -1,0 +1,23 @@
+.header {
+  height: 66px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #efeff1;
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 430px) 1fr;
+  align-items: center;
+  padding: 0 max(32px, calc((100% - 1120px) / 2));
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  .brand { display: flex; align-items: center; gap: 9px; color: #27272c; text-decoration: none; font: 800 17px Manrope, sans-serif; white-space: nowrap; }
+  .mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: linear-gradient(140deg, #ffae46, #f27b27); box-shadow: 0 2px 6px #f27b2733; }
+  .dot { color: #f1862c; }
+  .progress { height: 8px; background: #eeeeef; border-radius: 99px; overflow: hidden; }
+  .progress span { height: 100%; display: block; border-radius: inherit; background: linear-gradient(90deg, #ff6552, #ffbf3e); transition: width 350ms ease; }
+  .close { justify-self: end; display: grid; place-items: center; padding: 5px; border: 0; background: transparent; color: #77777e; cursor: pointer; }
+}
+
+@media (max-width: 600px) {
+  .header { height: 58px; grid-template-columns: 1fr 1.1fr auto; padding: 0 18px; gap: 14px; .brand { font-size: 15px; } }
+}

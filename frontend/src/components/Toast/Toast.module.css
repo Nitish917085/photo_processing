@@ -1,0 +1,20 @@
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 22px;
+  z-index: 10;
+  max-width: min(410px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 15px;
+  border: 1px solid #f2dddd;
+  border-radius: 10px;
+  color: #b64f4f;
+  background: white;
+  box-shadow: 0 8px 30px #29283218;
+  font-size: 12px;
+  span { flex: 1; line-height: 1.4; }
+  button { display: grid; place-items: center; padding: 2px; border: 0; color: #89898f; background: transparent; cursor: pointer; }
+  &.success { color: #338562; border-color: #dcefe4; }
+}

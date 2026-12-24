@@ -1,0 +1,38 @@
+.panel {
+  align-self: stretch;
+  min-height: 0;
+  padding: 1px 27px 25px 0;
+  border-right: 1px solid #ececef;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d6d6da transparent;
+  &::-webkit-scrollbar { width: 5px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { border-radius: 5px; background: #dedee1; }
+  .eyebrow { display: flex; gap: 8px; align-items: center; color: #ed984e; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+  h1 { margin: 13px 0 9px; font: 750 27px Manrope, sans-serif; letter-spacing: -.04em; }
+  .intro { margin: 0 0 22px; color: #777780; font-size: 14px; line-height: 1.58; }
+  .fileInput { display: none; }
+  .dropzone {
+    width: 100%; min-height: 150px; padding: 17px 12px; border: 1px dashed #d4d4d9; border-radius: 9px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px; cursor: pointer; transition: border-color .2s, background .2s;
+    &:hover, &.dragging { border-color: #f39a51; background: #fffaf6; }
+    &:disabled { cursor: not-allowed; opacity: .7; }
+    strong { font-size: 12px; font-weight: 600; }
+  }
+  .uploadButton { display: inline-flex; gap: 7px; align-items: center; padding: 9px 13px; border-radius: 6px; color: white; background: #f69a55; font-size: 12px; font-weight: 700; box-shadow: 0 2px 4px #f69a5530; }
+  .fileTypes { color: #82828a; font-size: 11px; }
+  .uploadNote { margin: 11px 0 21px; display: flex; gap: 7px; align-items: center; color: #85858b; font-size: 11px; }
+  .processingList { max-height: 250px; margin: -10px 0 18px; overflow-y: auto; border: 1px solid #eeeeef; border-radius: 9px; background: #fff; }
+  .processingRow { display: flex; min-width: 0; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid #f0f0f1; color: #ec9a52; &:last-child { border-bottom: 0; } }
+  .fileIcon { width: 30px; height: 30px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid #ededee; border-radius: 7px; color: #777780; }
+  .fileDetails { min-width: 0; flex: 1; strong, small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } strong { color: #55555d; font-size: 10px; font-weight: 500; } small { padding-top: 3px; color: #96969d; font-size: 9px; } }
+  .counter { display: flex; gap: 11px; align-items: center; padding: 12px; border: 1px solid #f0f0f1; border-radius: 9px; .counterIcon { width: 25px; height: 25px; display: grid; place-items: center; color: #41ae81; background: #eaf8f1; border-radius: 50%; } strong, small { display: block; } strong { font-size: 11px; } small { padding-top: 4px; color: #898991; font-size: 10px; } }
+  .tip { margin-top: 18px; padding: 13px; display: flex; gap: 10px; border-radius: 9px; background: #fffaf5; color: #76747a; .tipIcon { color: #ec9a52; } p { margin: 0; font-size: 11px; line-height: 1.55; } strong { display: block; margin-bottom: 2px; color: #49474c; font-size: 11px; } }
+  .spin { animation: spin 1s linear infinite; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 740px) {
+  .panel { align-self: auto; min-height: auto; overflow: visible; padding: 0 0 24px; border-right: 0; border-bottom: 1px solid #ececef; .intro { max-width: 500px; } .dropzone { min-height: 130px; } }
+}

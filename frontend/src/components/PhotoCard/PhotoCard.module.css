@@ -1,0 +1,52 @@
+.card {
+  min-width: 0;
+  .imageWrap { position: relative; overflow: hidden; aspect-ratio: 1 / 1.14; border-radius: 10px; background: #f0efed; box-shadow: 0 2px 5px #1c1c1c0c; }
+  img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: #d3a26d; }
+  .scrim { position: absolute; inset: 0; display: grid; place-items: center; color: white; background: #1b1b1c54; }
+  .delete { position: absolute; top: 8px; right: 8px; width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid #e8e8e9; border-radius: 50%; color: #5f5f65; background: #ffffffed; cursor: pointer; box-shadow: 0 1px 4px #00000012; transition: color .15s, background .15s; &:hover { color: #d85050; background: #fff4f3; } }
+  .approved { position: absolute; bottom: 8px; left: 8px; width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; color: white; background: #39ae7d; border: 2px solid white; }
+  .caption { padding: 8px 1px 0; }
+  .status { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #518d71; font-size: 11px; font-weight: 600; }
+  .reasonTrigger {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    text-overflow: clip;
+    white-space: normal;
+    text-decoration: underline dotted;
+    text-underline-offset: 2px;
+    cursor: help;
+    &.status { color: #b17260; }
+    &:hover .tooltip, &:focus-visible .tooltip { visibility: visible; opacity: 1; transform: translateY(0); }
+  }
+  .tooltip {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    bottom: calc(100% + 9px);
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 7px;
+    color: #fff;
+    background: #171719;
+    box-shadow: 0 5px 16px #00000030;
+    white-space: normal;
+    text-align: left;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .15s ease, transform .15s ease, visibility .15s;
+    strong, span { display: block; }
+    strong { margin-bottom: 5px; font-size: 11px; }
+    span { color: #e5e5e7; font-size: 10px; font-weight: 400; line-height: 1.45; }
+    &::after { position: absolute; left: calc(50% - 6px); bottom: -6px; width: 12px; height: 12px; content: ""; transform: rotate(45deg); background: #171719; }
+  }
+  &.rejected > .caption > .status { color: #b17260; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; }

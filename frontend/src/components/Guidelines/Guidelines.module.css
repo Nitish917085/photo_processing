@@ -1,0 +1,10 @@
+.guidelines { display: grid; gap: 11px; }
+.card {
+  padding: 13px 16px;
+  border: 1px solid #edf2ef;
+  border-radius: 10px;
+  background: #f9fcfa;
+  .heading { width: 100%; display: flex; align-items: center; gap: 9px; padding: 0; border: 0; color: #47ae81; background: transparent; text-align: left; cursor: pointer; strong { flex: 1; color: #32343a; font-size: 12px; } }
+  p { margin: 11px 27px 1px; color: #787a80; font-size: 11px; line-height: 1.55; }
+  &.avoid { border-color: #f6efed; background: #fffafa; .heading { color: #d77f86; } }
+}
