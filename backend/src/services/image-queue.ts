@@ -31,7 +31,7 @@ function drain(): void {
   }
 }
 
-async function processImage(id: string): Promise<void> {
+export async function processImage(id: string): Promise<void> {
   const { rows } = await pool.query<ImageRow>(
     "SELECT * FROM images WHERE id = $1 AND status = 'PROCESSING'",
     [id],
