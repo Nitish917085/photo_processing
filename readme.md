@@ -7,7 +7,7 @@ Separate React/Vite frontend and Express/TypeScript API for the photo upload and
 - Upload up to 10 JPEG, PNG, or HEIC photos; drag-and-drop and previews are supported.
 - The API verifies file signatures, enforces a 120 MB limit, and stores metadata in Supabase PostgreSQL using `pg` and parameterized SQL.
 - Multer writes incoming files to a configurable local disk directory. HEIC images are converted to JPEG previews.
-- The API reads image dimensions and creates JPEG previews. For this demo, each decodable photo is randomly marked accepted (70%) or rejected (30%); rejected photos receive one of three sample reasons. These outcomes are random and do not assess photo quality.
+- The API reads image dimensions and creates JPEG previews. For this demo, each group of five decodable photos is randomly assigned three accepted and two rejected outcomes; rejected photos receive one of three sample reasons. These outcomes are random and do not assess photo quality.
 - The frontend polls while checks are running and groups results with rejection feedback.
 
 ## Requirements

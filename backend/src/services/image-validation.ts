@@ -3,7 +3,9 @@ import convert from "heic-convert";
 import sharp from "sharp";
 
 const MAX_FILE_BYTES = 120 * 1024 * 1024;
-const DEMO_REJECTION_RATE = 0.3;
+const DEMO_REJECTION_RATE = 0.4;
+const REVIEW_BATCH_SIZE = 5;
+let reviewOutcomes: boolean[] = [];
 
 const rejectionCategories = [
   { reasonCode: "BLURRY", reasonTitle: "Blurry face detected", reason: "The face in this photo appears blurry. Upload a sharper, well-focused image." },
@@ -18,14 +20,22 @@ export type ImageCheck =
   | ({ accepted: false; reasonCode: string; reasonTitle: string; reason: string } & ImageMetadata);
 
 function randomReview(metadata: ImageMetadata): ImageCheck {
-  const choice = Math.random();
-  if (choice < 1 - DEMO_REJECTION_RATE) {
+  if (reviewOutcomes.length === 0) {
+    const rejectedCount = Math.round(REVIEW_BATCH_SIZE * DEMO_REJECTION_RATE);
+    reviewOutcomes = [
+      ...Array<boolean>(REVIEW_BATCH_SIZE - rejectedCount).fill(true),
+      ...Array<boolean>(rejectedCount).fill(false),
+    ];
+    for (let index = reviewOutcomes.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [reviewOutcomes[index], reviewOutcomes[swapIndex]] = [reviewOutcomes[swapIndex]!, reviewOutcomes[index]!];
+    }
+  }
+  const accepted = reviewOutcomes.pop()!;
+  if (accepted) {
     return { accepted: true, ...metadata };
   }
-  const rejectionIndex = Math.min(
-    Math.floor(((choice - (1 - DEMO_REJECTION_RATE)) / DEMO_REJECTION_RATE) * rejectionCategories.length),
-    rejectionCategories.length - 1,
-  );
+  const rejectionIndex = Math.floor(Math.random() * rejectionCategories.length);
   return { accepted: false, ...rejectionCategories[rejectionIndex]!, ...metadata };
 }
 

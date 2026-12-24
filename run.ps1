@@ -94,8 +94,8 @@ try {
 
   $ready = $false
   for ($attempt = 0; $attempt -lt 30; $attempt++) {
-    if ((Test-LocalEndpoint "http://localhost:4000/api/health") -and
-        (Test-LocalEndpoint "http://localhost:5173/")) {
+    if ((Test-LocalEndpoint "http://127.0.0.1:4000/api/health") -and
+        (Test-LocalEndpoint "http://127.0.0.1:5173/")) {
       $ready = $true
       break
     }
